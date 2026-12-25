@@ -1,0 +1,12 @@
+Searching and Sorting Testbed
+Geethika Jayasekara
+Target points: 5
+
+Open this folder in IntelliJ IDEA.
+Then open src/Main.java and run the main method.
+Type q to quit.
+
+From a terminal:
+
+  javac -d out src/*.java
+  java -cp out Main

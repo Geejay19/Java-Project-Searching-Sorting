@@ -108,6 +108,52 @@ src/
 └── PerformanceTester.java  Performance measurements
 ```
 
+## What each program file does
+
+### `Main.java`
+
+The entry point of the application. It prints the menu, reads your choice and runs the matching function, repeating until you enter `q` or `Q` (or the input ends). It also builds the data for each run: the list 0–9 for the searches, and ten random integers from -100 to 99 for choices 3 and 4. Input is checked as follows:
+
+- A search value that is not an integer prints `Please enter an integer.`
+- An unknown menu choice prints `Choice <input> not implemented.`
+- An empty menu choice simply shows the menu again.
+
+### `LinearSearch.java`
+
+Checks the items one by one from left to right and returns `true` as soon as it finds the value. If it reaches the end of the list, it returns `false`. The data does not need to be sorted.
+
+### `BinarySearch.java`
+
+Works on a sorted list. It looks at the middle item and, if that is not the value, discards the half that cannot contain it. This repeats until the value is found or nothing is left to search.
+
+### `BubbleSort.java`
+
+Compares neighbouring items and swaps them when they are in the wrong order. After each pass, the largest remaining item has moved to its final place at the end. It always completes every pass, even if the list is already sorted.
+
+### `SelectionSort.java`
+
+Finds the smallest item in the unsorted part of the list and swaps it into the next position. It makes many comparisons but at most one swap per pass.
+
+### `InsertionSort.java`
+
+Grows a sorted section at the start of the list. Each new item is compared with the items to its left, larger items are shifted one step right, and the new item is placed in the gap. It does less work when the data is already nearly sorted.
+
+### `MergeSort.java`
+
+Splits the list in half, sorts each half recursively and merges the two sorted halves. It uses a helper array during merging.
+
+### `QuickSort.java`
+
+Picks a random pivot, moves smaller items to its left and the others to its right, then sorts both sides recursively. The random pivot means an already sorted list does not trigger the slow O(n²) case.
+
+### `SortItem.java`
+
+Wraps one `long` value and implements `Comparable`. Every call to `compareTo` increases a static counter, which lets the program count the comparisons each sorting algorithm makes.
+
+### `PerformanceTester.java`
+
+Runs choice 5. For each size from 1,000 to 10,000, it creates random data, gives each of the five sorting algorithms its own copy, and records the comparison count and elapsed time. It then prints two result rows per algorithm: one for comparisons and one for milliseconds.
+
 ## Author
 
 Geethika Jayasekara
